@@ -1,0 +1,19 @@
+Bharat Panchang 2027 — फोन से APK बनाने की गाइड
+
+आपके पास 10 GB से अधिक खाली जगह है। यह पर्याप्त है, लेकिन Android फोन पर पूरा Android SDK सेटअप करना भारी और असुविधाजनक हो सकता है। इस प्रोजेक्ट में GitHub Actions cloud build workflow जोड़ा गया है; इससे APK GitHub के cloud computer पर बनेगा और फोन से डाउनलोड किया जा सकेगा।
+
+कदम:
+1. GitHub पर अपना खाता खोलें/बनाएँ और नया Private repository बनाएँ।
+2. इस ZIP को Extract करें।
+3. Extract किए गए सभी फोल्डर/फाइलें repository में अपलोड करें। ध्यान दें: .github नाम का hidden folder भी अपलोड होना चाहिए।
+4. GitHub repository में Actions टैब खोलें।
+5. "Build Bharat Panchang APK" workflow चुनें और "Run workflow" दबाएँ।
+6. Build सफल होने पर workflow run खोलें। नीचे Artifacts में "Bharat-Panchang-2027-debug-apk" डाउनलोड करें।
+7. ZIP artifact को Extract करें। app-debug.apk पर टैप करके इंस्टॉल करें। Android पूछे तो केवल उसी डाउनलोड के लिए browser/files app को install permission दें।
+
+ध्यान दें:
+- यह debug/test APK होगा, Play Store release नहीं।
+- यह cloud workflow build configuration है; build run होने तक APK बना हुआ नहीं है।
+- Play Store के लिए signed AAB, signing key, privacy policy, data safety declaration, screenshots और Play Console प्रक्रिया अलग है।
+- किसी दूसरे व्यक्ति को GitHub password/OTP न दें।
+- यह ऐप अभी sample calendar UI है; पूर्ण सत्यापित 2027 धार्मिक पंचांग और असली festival notifications अभी शामिल नहीं हैं।
