@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -7,112 +6,214 @@
 <title>Bharat Panchang 2027</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff8ed;color:#34251b}
-header{background:#8b250e;color:white;text-align:center;padding:22px 10px}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0}
-main{max-width:650px;margin:20px auto;padding:15px}
-.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 10px #ddd}
-h2{color:#9b3215;margin-top:0}
-select,button{padding:12px;border-radius:8px;border:1px solid #ccc;font-size:16px}
-button{background:#9b3215;color:white;border:0;cursor:pointer}
-.controls{display:flex;gap:10px;flex-wrap:wrap}
-.controls select{flex:1;min-width:120px}
-#today{font-size:22px;font-weight:bold;color:#9b3215}
-.event{padding:10px;background:#fff0d9;border-radius:8px;margin:8px 0}
-footer{text-align:center;padding:20px;color:#765}
+body{
+ margin:0;
+ font-family:Georgia,Arial,sans-serif;
+ background:#fff7e8;
+ color:#43251c;
+}
+header{
+ background:linear-gradient(135deg,#6f160e,#a83216,#6f160e);
+ color:#fff4d6;
+ text-align:center;
+ padding:25px 12px;
+ border-bottom:5px solid #e6b65c;
+}
+header .symbol{font-size:35px}
+header h1{margin:7px 0;font-size:27px}
+header p{margin:5px;font-size:14px}
+nav{
+ display:flex;justify-content:center;gap:8px;
+ flex-wrap:wrap;background:#7d2115;padding:12px;
+}
+nav button{
+ background:#fff0cf;color:#762116;
+ border:0;border-radius:20px;padding:10px 14px;
+ font-weight:bold;
+}
+main{max-width:760px;margin:auto;padding:15px}
+.card{
+ background:#fffdf7;border:1px solid #e6c98f;
+ border-radius:15px;padding:17px;margin:15px 0;
+ box-shadow:0 3px 12px #6d35151c;
+}
+h2{color:#8a2518;margin-top:0;font-size:21px}
+.today{
+ text-align:center;background:#fff0d1;
+ border-radius:12px;padding:15px;
+}
+.today h2{font-size:25px}
+.today p{margin:5px}
+.controls{
+ display:flex;align-items:center;justify-content:center;
+ gap:9px;flex-wrap:wrap;margin:12px 0;
+}
+button,select,input{
+ padding:10px;border-radius:8px;
+ border:1px solid #d5b77f;font-size:15px;
+}
+.action{
+ background:#8b2518;color:white;border:0;
+ cursor:pointer;
+}
+.calendar{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:5px;text-align:center;
+}
+.day{
+ background:#fff0d7;padding:10px 2px;
+ border-radius:7px;min-height:42px;
+}
+.week{background:#8b2518;color:white;font-weight:bold}
+.event{
+ padding:12px;background:#fff0d7;
+ border-left:4px solid #bd6b22;
+ border-radius:7px;margin:9px 0;
+}
+.feature{
+ display:flex;align-items:center;gap:12px;
+ background:#fff4df;padding:13px;
+ margin:9px 0;border-radius:10px;
+}
+.feature span{font-size:25px}
+.small{font-size:13px;color:#765b48}
+footer{
+ background:#6f160e;color:#fff0cf;
+ text-align:center;padding:20px;margin-top:25px;
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🪔 Bharat Panchang 2027</h1>
+<div class="symbol">🪔 ॐ 🪔</div>
+<h1>Bharat Panchang 2027</h1>
 <p>भारत का धार्मिक एवं त्योहार कैलेंडर</p>
+<p>॥ शुभं भवतु ॥</p>
 </header>
 
+<nav>
+<button onclick="go('calendarSection')">📅 कैलेंडर</button>
+<button onclick="go('hindu')">🕉️ हिंदू पंचांग</button>
+<button onclick="go('muslim')">🌙 मुस्लिम कैलेंडर</button>
+<button onclick="go('festival')">🎉 त्योहार</button>
+</nav>
+
 <main>
-<div class="card">
+
+<section class="card today">
 <h2>आज की तारीख</h2>
-<div id="today"></div>
-<p>अपनी तारीख चुनें:</p>
-<input type="date" id="date" value="2027-01-01">
-</div>
+<p id="today"></p>
+<p class="small">अपनी तारीख चुनें</p>
+<input type="date" id="datePicker" value="2027-01-01">
+</section>
 
-<div class="card">
-<h2>कैलेंडर</h2>
+<section class="card" id="calendarSection">
+<h2>📅 वर्ष 2027 कैलेंडर</h2>
 <div class="controls">
-<select id="month">
-<option value="0">जनवरी</option>
-<option value="1">फरवरी</option>
-<option value="2">मार्च</option>
-<option value="3">अप्रैल</option>
-<option value="4">मई</option>
-<option value="5">जून</option>
-<option value="6">जुलाई</option>
-<option value="7">अगस्त</option>
-<option value="8">सितंबर</option>
-<option value="9">अक्टूबर</option>
-<option value="10">नवंबर</option>
-<option value="11">दिसंबर</option>
-</select>
-<button onclick="showMonth()">देखें</button>
+<button class="action" onclick="changeMonth(-1)">❮</button>
+<select id="monthSelect" onchange="renderCalendar()"></select>
+<button class="action" onclick="changeMonth(1)">❯</button>
 </div>
-<h3 id="monthTitle"></h3>
-<div id="calendar"></div>
-</div>
+<div class="calendar" id="calendar"></div>
+<p id="selectedDate" class="small">कैलेंडर में तारीख चुनें।</p>
+</section>
 
-<div class="card">
-<h2>प्रमुख राष्ट्रीय दिवस 2027</h2>
+<section class="card" id="hindu">
+<h2>🕉️ हिंदू पंचांग</h2>
+<div class="feature"><span>🌞</span><div><b>तिथि</b><p class="small">सत्यापित तिथि की जानकारी जोड़ी जाएगी।</p></div></div>
+<div class="feature"><span>⭐</span><div><b>नक्षत्र</b><p class="small">स्थान के अनुसार जानकारी जोड़ी जाएगी।</p></div></div>
+<div class="feature"><span>🙏</span><div><b>योग एवं करण</b><p class="small">सत्यापित पंचांग विवरण जल्द जोड़ा जाएगा।</p></div></div>
+<div class="feature"><span>🌅</span><div><b>सूर्योदय एवं सूर्यास्त</b><p class="small">शहर के अनुसार समय जोड़ा जाएगा।</p></div></div>
+</section>
+
+<section class="card" id="muslim">
+<h2>🌙 मुस्लिम कैलेंडर</h2>
+<div class="feature"><span>🌙</span><div><b>हिजरी तारीख</b><p class="small">चाँद दिखने और स्थानीय घोषणा के अनुसार।</p></div></div>
+<div class="feature"><span>🕌</span><div><b>इस्लामी त्योहार</b><p class="small">ईद, मुहर्रम और अन्य पर्वों की सत्यापित तिथियाँ जोड़ी जाएँगी।</p></div></div>
+</section>
+
+<section class="card" id="festival">
+<h2>🎉 प्रमुख राष्ट्रीय दिवस</h2>
 <div class="event">🇮🇳 26 जनवरी — गणतंत्र दिवस</div>
 <div class="event">🇮🇳 15 अगस्त — स्वतंत्रता दिवस</div>
 <div class="event">🕊️ 2 अक्टूबर — गांधी जयंती</div>
 <div class="event">🎄 25 दिसंबर — क्रिसमस</div>
-</div>
+<p class="small">धार्मिक त्योहारों और व्रतों की तारीखें सत्यापन के बाद जोड़ी जाएँगी।</p>
+</section>
 
-<div class="card">
-<h2>धार्मिक पर्व एवं व्रत</h2>
-<p>हिंदू पंचांग, मुस्लिम त्योहार, व्रत और चंद्र दर्शन की सत्यापित 2027 तिथियाँ यहाँ जोड़ी जाएँगी।</p>
-<p>क्षेत्र और चाँद दिखने के अनुसार कुछ तिथियाँ अलग हो सकती हैं।</p>
-</div>
+<section class="card">
+<h2>🌑 सूर्य एवं चंद्र ग्रहण</h2>
+<p>2027 के ग्रहण की तारीख, समय और भारत में दृश्यता की सत्यापित जानकारी यहाँ दिखाई जाएगी।</p>
+</section>
 
-<div class="card">
-<h2>ग्रहण एवं सूचनाएँ</h2>
-<p>2027 के सूर्य ग्रहण और चंद्र ग्रहण की सत्यापित जानकारी जल्द जोड़ी जाएगी।</p>
-</div>
+<section class="card">
+<h2>🔔 रिमाइंडर</h2>
+<p>त्योहारों और व्रतों के लिए सूचना सुविधा आगे जोड़ी जाएगी।</p>
+<button class="action" onclick="alert('रिमाइंडर सुविधा अगले अपडेट में जोड़ी जाएगी।')">रिमाइंडर जानकारी</button>
+</section>
+
 </main>
 
-<footer>© Bharat Panchang 2027</footer>
+<footer>
+<div>🪔 Bharat Panchang 2027 🪔</div>
+<p>भारत की परंपरा, संस्कृति और त्योहार</p>
+<p>© 2027 Bharat Panchang</p>
+</footer>
 
 <script>
-const months=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+const months=[
+"जनवरी","फरवरी","मार्च","अप्रैल","मई","जून",
+"जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"
+];
 
-function showToday(){
-let d=new Date();
+let currentMonth=0;
+
+const select=document.getElementById("monthSelect");
+months.forEach((m,i)=>{
+ let option=document.createElement("option");
+ option.value=i;
+ option.textContent=m;
+ select.appendChild(option);
+});
+
+function renderCalendar(){
+ currentMonth=Number(select.value);
+ const year=2027;
+ const first=new Date(year,currentMonth,1).getDay();
+ const total=new Date(year,currentMonth+1,0).getDate();
+ const names=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
+ let html=names.map(x=>`<div class="day week">${x}</div>`).join("");
+ for(let i=0;i<first;i++)html+="<div></div>";
+ for(let d=1;d<=total;d++){
+ html+=`<button class="day" onclick="pickDate(${d})">${d}</button>`;
+ }
+ document.getElementById("calendar").innerHTML=html;
+}
+function changeMonth(n){
+ currentMonth=Math.max(0,Math.min(11,currentMonth+n));
+ select.value=currentMonth;
+ renderCalendar();
+}
+function pickDate(d){
+ const value=`2027-${String(currentMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+ document.getElementById("datePicker").value=value;
+ document.getElementById("selectedDate").textContent=
+ new Date(value+"T00:00:00").toLocaleDateString("hi-IN",{dateStyle:"full"});
+}
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("datePicker").addEventListener("change",e=>{
+ if(!e.target.value)return;
+ const d=new Date(e.target.value+"T00:00:00");
+ document.getElementById("selectedDate").textContent=
+ d.toLocaleDateString("hi-IN",{dateStyle:"full"});
+});
 document.getElementById("today").textContent=
-d.toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
-}
-function showMonth(){
-let m=Number(document.getElementById("month").value);
-let year=2027;
-let days=new Date(year,m+1,0).getDate();
-document.getElementById("monthTitle").textContent=months[m]+" 2027";
-let html="<div style='display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center'>";
-["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"].forEach(x=>{
-html+="<b>"+x+"</b>";
-});
-let start=new Date(year,m,1).getDay();
-for(let i=0;i<start;i++)html+="<span></span>";
-for(let d=1;d<=days;d++){
-html+="<div style='padding:9px;background:#fff0d9;border-radius:6px'>"+d+"</div>";
-}
-html+="</div>";
-document.getElementById("calendar").innerHTML=html;
-}
-document.getElementById("date").addEventListener("change",e=>{
-if(e.target.value)document.getElementById("today").textContent=
-new Date(e.target.value+"T00:00:00").toLocaleDateString("hi-IN");
-});
-showToday();
-showMonth();
+ new Date().toLocaleDateString("hi-IN",{dateStyle:"full"});
+renderCalendar();
 </script>
+
 </body>
 </html>
