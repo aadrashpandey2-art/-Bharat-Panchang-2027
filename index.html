@@ -143,7 +143,70 @@ footer{
 <p id="selectedDate" class="small">कैलेंडर में तारीख चुनें।</p>
 </section>
 
-<section class="card" id="hindu">
+
+<div class="feature">
+  <span>🌞</span>
+  <div>
+    <b>आज की तिथि</b>
+    <p class="small" id="tithiResult">
+      तिथि की गणना हो रही है...
+    </p>
+    <p class="small" id="pakshaResult"></p>
+  </div>
+</div>
+ 
+function calculateTithi(dateValue) {
+  if (!dateValue) return;
+
+  // Approximate lunar phase calculation
+  const date = new Date(dateValue + "T12:00:00");
+  const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
+  const synodicMonth = 29.530588853;
+
+  const days = (date.getTime() - knownNewMoon) / 86400000;
+  const age = ((days % synodicMonth) + synodicMonth) % synodicMonth;
+
+  const number = Math.floor(age / synodicMonth * 30);
+
+  const shukla = [
+    "अमावस्या", "शुक्ल प्रतिपदा",
+    "शुक्ल द्वितीया", "शुक्ल तृतीया",
+    "शुक्ल चतुर्थी", "शुक्ल पंचमी",
+    "शुक्ल षष्ठी", "शुक्ल सप्तमी",
+    "शुक्ल अष्टमी", "शुक्ल नवमी",
+    "शुक्ल दशमी", "शुक्ल एकादशी",
+    "शुक्ल द्वादशी", "शुक्ल त्रयोदशी",
+    "शुक्ल चतुर्दशी", "पूर्णिमा"
+  ];
+
+  const krishna = [
+    "पूर्णिमा", "कृष्ण प्रतिपदा",
+    "कृष्ण द्वितीया", "कृष्ण तृतीया",
+    "कृष्ण चतुर्थी", "कृष्ण पंचमी",
+    "कृष्ण षष्ठी", "कृष्ण सप्तमी",
+    "कृष्ण अष्टमी", "कृष्ण नवमी",
+    "कृष्ण दशमी", "कृष्ण एकादशी",
+    "कृष्ण द्वादशी", "कृष्ण त्रयोदशी",
+    "कृष्ण चतुर्दशी", "अमावस्या"
+  ];
+
+  const tithi = number <= 15
+    ? shukla[number]
+    : krishna[number - 15];
+
+  document.getElementById("tithiResult").textContent =
+    tithi + " (अनुमानित)";
+
+  document.getElementById("pakshaResult").textContent =
+    "चंद्रमा की स्थिति पर आधारित प्रारंभिक गणना";
+}
+
+document.getElementById("datePicker").addEventListener("change", e => {
+  calculateTithi(e.target.value);
+});
+
+calculateTithi(document.getElementById("datePicker").value);
+
 <h2>🕉️ हिंदू पंचांग</h2>
 <div class="feature"><span>🌞</span><div><b>तिथि</b><p class="small">सत्यापित तिथि की जानकारी जोड़ी जाएगी।</p></div></div>
 <div class="feature"><span>⭐</span><div><b>नक्षत्र</b><p class="small">स्थान के अनुसार जानकारी जोड़ी जाएगी।</p></div></div>
